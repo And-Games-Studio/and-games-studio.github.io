@@ -1,232 +1,328 @@
-/* And Games: the studio's page. Neutral, so the games' art carries the colour; each game's own site has the game's look. */
+/* And Games: the studio's page. Neutral, so the games' art carries the colour, with one accent of its own:
+   the studio's yellow, on the buttons that matter and on the status dots. Each game's own site has the game's look. */
+@font-face {
+	font-family: "Space Grotesk";
+	src: url("fonts/SpaceGrotesk.woff2") format("woff2");
+	font-weight: 300 700;
+	font-display: swap;
+}
+
 :root {
 	--bg: #f5f5f7;
-	--card: #ffffff;
+	--surface: #ffffff;
+	--surface2: #ebebf0;
+	--line: #dcdce3;
 	--text: #16171b;
-	--muted: #63636a;
-	--line: #e0e0e6;
-	--link: #2457c5;
-	--shadow: 0 14px 34px rgba(22, 23, 27, 0.12);
+	--muted: #5b5b63;
+	--ink: #111214;
+	--accent: #ffc83d;
+	--shadow: 0 18px 40px rgba(22, 23, 27, 0.14);
+	--display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--bg: #0f1013;
-		--card: #18191d;
-		--text: #f2f2f4;
-		--muted: #a4a4ab;
-		--line: #2b2c32;
-		--link: #8fb2ff;
-		--shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+		--bg: #0e0f12;
+		--surface: #17181c;
+		--surface2: #202127;
+		--line: #2b2c33;
+		--text: #f3f3f5;
+		--muted: #a6a6ae;
+		--shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 	}
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
-html, body { background: var(--bg); }
+html { background: var(--bg); scroll-behavior: smooth; }
 
 body {
 	margin: 0;
+	background: var(--bg);
 	color: var(--text);
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-	font-size: 17px;
+	font-size: 16px;
 	line-height: 1.5;
 	-webkit-text-size-adjust: 100%;
 }
 
-a { color: var(--link); }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-.hero, main, footer {
-	max-width: 1088px;
+.wrap {
+	max-width: 1200px;
 	margin: 0 auto;
 	padding-left: 24px;
 	padding-right: 24px;
 }
 
-/* The studio's name and what it does. */
-.hero {
-	display: flex;
-	align-items: center;
-	gap: 22px;
-	padding-top: 72px;
-	padding-bottom: 48px;
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
 }
-.mark { width: 72px; height: 72px; flex-shrink: 0; }
-h1 {
-	margin: 0;
-	font-size: 48px;
-	font-weight: 700;
-	line-height: 1.1;
-	letter-spacing: -0.8px;
-}
-.hero p { margin: 6px 0 0; color: var(--muted); font-size: 19px; }
 
-h2 {
-	margin: 0 0 16px;
+/* Small grey capitals over a section or a game's name. */
+.eyebrow, .label, .genre {
+	margin: 0;
+	font-family: inherit;
 	color: var(--muted);
 	font-size: 13px;
 	font-weight: 600;
-	letter-spacing: 1px;
+	letter-spacing: 1.2px;
 	text-transform: uppercase;
 }
+.genre { font-size: 12px; letter-spacing: 0.7px; }
 
-/* One card a game: all of it opens the game's page, except its store buttons. */
-.games {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 24px;
-}
-.game {
-	position: relative;
-	display: flex;
-	flex-direction: column;
-	overflow: hidden;
-	background: var(--card);
-	border: 1px solid var(--line);
-	border-radius: 20px;
-	transition: transform 0.18s ease, box-shadow 0.18s ease;
-}
-.art {
-	display: block;
-	width: 100%;
-	height: auto;
-	aspect-ratio: 1024 / 500;
-	background: var(--line);
-}
-.body {
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	padding: 0 24px 24px;
-}
-.head {
-	display: flex;
-	align-items: flex-end;
-	gap: 14px;
-}
-.icon {
-	flex-shrink: 0;
-	width: 72px;
-	height: 72px;
-	margin-top: -24px;
-	border: 3px solid var(--card);
-	border-radius: 18px;
-	background: var(--card);
-	position: relative;
-}
-.names { flex: 1; min-width: 0; padding-top: 12px; }
-.genre {
-	margin: 0;
-	color: var(--muted);
-	font-size: 12px;
-	font-weight: 600;
-	letter-spacing: 0.7px;
-	text-transform: uppercase;
-}
-h3 {
-	margin: 0;
-	font-size: 21px;
-	font-weight: 650;
-	line-height: 1.25;
-	letter-spacing: -0.2px;
-}
-.open { color: inherit; text-decoration: none; }
-/* The title's link stretches over the whole card. */
-.open::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	border-radius: inherit;
-}
-.open:focus-visible { outline: none; }
-.open:focus-visible::after { outline: 3px solid var(--link); outline-offset: -3px; }
-.go {
-	align-self: center;
-	margin-top: 12px;
-	color: var(--muted);
-	font-size: 22px;
-	line-height: 1;
-	transition: transform 0.18s ease, color 0.18s ease;
-}
-.about { margin: 14px 0 20px; color: var(--muted); font-size: 16px; }
+h1, h2, h4 { font-family: var(--display); }
 
-/* The stores: solid when the link is live, outlined until then. */
-.stores {
+/* The top bar. */
+.top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	padding-top: 22px;
+	padding-bottom: 22px;
+}
+.brand { display: flex; align-items: center; gap: 12px; font-family: var(--display); font-size: 20px; font-weight: 700; }
+.brand img { width: 40px; height: 40px; }
+.nav { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; font-size: 15px; font-weight: 500; }
+.nav a { padding: 10px 14px; color: var(--muted); transition: color 0.15s ease; }
+.nav a.pill { margin-left: 6px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); }
+
+/* The studio in one line, its numbers, and a wall of the games' icons. */
+.hero {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px;
-	margin: auto 0 0;
-	padding: 0;
-	list-style: none;
+	align-items: center;
+	gap: 48px;
+	padding-top: 56px;
+	padding-bottom: 72px;
+	overflow-x: clip;
 }
-.stores li { display: flex; flex: 0 1 146px; min-width: 0; }
+.hero-text { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+h1 { margin: 0; font-size: 76px; font-weight: 700; line-height: 0.98; letter-spacing: -2.4px; }
+.lead { margin: 0; max-width: 520px; color: var(--muted); font-size: 19px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding-top: 6px; }
+.btn {
+	display: inline-flex;
+	align-items: center;
+	min-height: 52px;
+	padding: 12px 24px;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	font-weight: 600;
+	transition: transform 0.15s ease, filter 0.15s ease;
+}
+.btn.primary { border-color: var(--accent); background: var(--accent); color: var(--ink); }
+.stats { display: flex; flex-wrap: wrap; gap: 12px 36px; margin: 18px 0 0; }
+.stats dt { color: var(--muted); font-size: 14px; }
+.stats dd { margin: 0; font-family: var(--display); font-size: 40px; font-weight: 700; line-height: 1.1; }
+
+.wall { flex: 0 1 500px; display: flex; justify-content: center; gap: 16px; padding: 24px 0; transform: rotate(-6deg); }
+.wall div { display: flex; flex-direction: column; gap: 16px; }
+.wall div:nth-child(even) { margin-top: 44px; }
+.wall img, .wall .more { width: 108px; height: 108px; border-radius: 26px; box-shadow: var(--shadow); }
+.wall .more {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 2px dashed var(--line);
+	box-shadow: none;
+	color: var(--muted);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.3;
+	text-align: center;
+}
+
+/* The games, with their filters. */
+.games { display: flex; flex-direction: column; gap: 64px; }
+.games-head { display: flex; flex-direction: column; gap: 18px; padding-top: 40px; border-top: 1px solid var(--line); }
+h2 { margin: 0; font-size: 40px; line-height: 1.1; letter-spacing: -1px; }
+.filters { display: flex; flex-direction: column; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+	min-height: 44px;
+	padding: 0 16px;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--text);
+	font: inherit;
+	font-size: 15px;
+	font-weight: 500;
+	cursor: pointer;
+}
+.chip[aria-pressed="true"] { border-color: var(--text); background: var(--text); color: var(--bg); }
+.chip .n { margin-left: 4px; opacity: 0.6; }
+.chips.platforms-filter .chip { border-radius: 10px; font-size: 14px; }
+
+.shelf { display: flex; flex-direction: column; gap: 20px; }
+.shelf-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.shelf-head a { color: var(--muted); font-size: 15px; font-weight: 500; transition: color 0.15s ease; }
+
+/* Out now: the game, large, with its store buttons. */
+.featured { display: flex; flex-wrap: wrap; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 28px; }
+.featured > img { flex: 1 1 600px; min-width: 0; width: 100%; height: auto; aspect-ratio: 1024 / 500; object-fit: cover; }
+.featured-body { flex: 1 1 360px; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 36px 40px; }
+.badge { align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: var(--accent); color: var(--ink); font-size: 13px; font-weight: 700; }
+.featured .name { display: flex; align-items: center; gap: 16px; }
+.featured .name img { width: 72px; height: 72px; border-radius: 18px; }
+.featured h4 { margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -0.6px; }
+.featured .about { margin: 0; color: var(--muted); font-size: 17px; }
+.stores { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .store {
 	display: flex;
-	flex: 1;
 	flex-direction: column;
-	padding: 9px 14px 10px;
-	border: 1px solid var(--text);
-	border-radius: 12px;
+	padding: 10px 18px;
+	border-radius: 14px;
 	background: var(--text);
 	color: var(--bg);
 	line-height: 1.2;
-	text-decoration: none;
 	white-space: nowrap;
+	transition: transform 0.15s ease, opacity 0.15s ease;
 }
-a.store {
+.store small { font-size: 12px; opacity: 0.75; }
+.store b { font-size: 16px; font-weight: 600; }
+.site-link { display: inline-block; padding: 10px 8px; color: var(--muted); font-weight: 500; transition: color 0.15s ease; }
+
+/* Coming soon: a card a game, all of it a link to the game's site. */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 24px; }
+.card {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 22px;
+	transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.card .art { width: 100%; height: auto; aspect-ratio: 1024 / 500; object-fit: cover; background: var(--surface2); }
+.card-body { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 0 20px 18px; }
+.card-head { display: flex; align-items: flex-end; gap: 14px; }
+.card-head .icon {
 	position: relative;
-	z-index: 1;
-	transition: transform 0.18s ease, opacity 0.18s ease;
+	flex-shrink: 0;
+	width: 64px;
+	height: 64px;
+	margin-top: -24px;
+	border: 3px solid var(--surface);
+	border-radius: 16px;
+	background: var(--surface);
 }
-a.store:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
-.store small { font-size: 11.5px; font-weight: 500; letter-spacing: 0.3px; opacity: 0.72; }
-.store b { font-size: 15px; font-weight: 600; }
-.store.soon {
-	border-color: var(--line);
-	background: transparent;
-	color: var(--muted);
-}
-.store.soon small { opacity: 1; }
-.store.soon b { font-weight: 500; }
-
-@media (hover: hover) {
-	.game:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-	.game:hover .go { color: var(--text); transform: translateX(4px); }
-	a.store:hover { opacity: 0.86; transform: translateY(-1px); }
-}
-
-.contact {
-	margin-top: 56px;
-	padding-top: 32px;
+.card h4 { margin: 0; font-size: 21px; line-height: 1.2; }
+.card .about { margin: 0; color: var(--muted); font-size: 15px; }
+.card-foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-top: auto;
+	padding-top: 14px;
 	border-top: 1px solid var(--line);
 }
-.contact p { margin: 0; }
-.mail { font-size: 19px; font-weight: 500; }
-.contact .note { margin-top: 6px; color: var(--muted); font-size: 15px; }
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.platforms { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.platforms li { padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 12.5px; }
 
-footer {
-	padding-top: 32px;
-	padding-bottom: 48px;
-	color: var(--muted);
-	font-size: 14px;
+/* In development: one compact row a game. */
+.grid.rows { grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 16px; }
+.card.row { flex-direction: row; align-items: center; gap: 16px; padding: 14px; border-radius: 20px; }
+.card.row img { flex-shrink: 0; width: 76px; height: 76px; border-radius: 18px; }
+.card.row div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.card.row h4 { font-size: 19px; }
+.card.row .about { font-size: 14px; line-height: 1.45; }
+
+.empty { margin: 0; padding: 40px; border: 1px dashed var(--line); border-radius: 20px; color: var(--muted); text-align: center; }
+
+/* Playtest: the closed tests need testers. */
+.playtest {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 40px;
+	padding: 48px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 28px;
+}
+.playtest-text { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.playtest h2 { font-size: 44px; line-height: 1.05; letter-spacing: -1.2px; }
+.playtest .lead { max-width: none; font-size: 17px; }
+.playtest .need { color: var(--muted); font-size: 14px; }
+.testing { flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px; }
+.testing p { margin: 0; font-size: 14px; font-weight: 600; }
+.testing ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.testing li { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; line-height: 1.25; text-align: center; }
+.testing img { width: 72px; height: 72px; border-radius: 18px; }
+
+/* Who we are, how to write to us, where to follow us. */
+.foot {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 32px 40px;
+	margin-top: 80px;
+	padding-top: 48px;
+	padding-bottom: 56px;
+	border-top: 1px solid var(--line);
+}
+.foot section { display: flex; flex-direction: column; gap: 8px; }
+.foot p { margin: 0; }
+.foot .who { flex: 1 1 300px; }
+.foot .who b { font-family: var(--display); font-size: 22px; }
+.foot .who p, .foot .note, .foot .copy { color: var(--muted); }
+.foot .contact { flex: 1 1 300px; }
+.foot .mail { font-size: 18px; font-weight: 600; }
+.foot .note { font-size: 14px; }
+.foot .follow { flex: 0 1 220px; }
+.foot .follow a { padding: 4px 0; color: var(--muted); transition: color 0.15s ease; }
+.foot .copy { flex-basis: 100%; font-size: 14px; }
+
+@media (hover: hover) {
+	.nav a:hover, .shelf-head a:hover, .site-link:hover, .foot .follow a:hover { color: var(--text); }
+	.btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+	.store:hover { opacity: 0.86; transform: translateY(-1px); }
+	.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 }
 
 @media (max-width: 760px) {
-	.hero { padding-top: 40px; padding-bottom: 32px; gap: 16px; }
-	.mark { width: 56px; height: 56px; }
-	h1 { font-size: 34px; letter-spacing: -0.5px; }
-	.hero p { font-size: 16px; margin-top: 2px; }
-	.hero, main, footer { padding-left: 16px; padding-right: 16px; }
-	.games { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-	.body { padding: 0 16px 16px; }
-	.icon { width: 64px; height: 64px; border-radius: 16px; }
-	h3 { font-size: 19px; }
-	/* Three buttons share a row down to a 375 px phone; below that the third wraps. */
-	.stores li { flex: 1 1 96px; }
-	.store { padding: 8px 6px 9px 9px; }
-	.store b { font-size: 13px; }
+	.wrap { padding-left: 16px; padding-right: 16px; }
+	.top { padding-top: 16px; padding-bottom: 8px; }
+	.nav { margin-left: -10px; font-size: 14px; }
+	.nav a { padding: 10px; }
+	.hero { gap: 32px; padding-top: 32px; padding-bottom: 48px; }
+	h1 { font-size: 50px; letter-spacing: -1.5px; }
+	.lead { font-size: 17px; }
+	.stats { gap: 8px 28px; }
+	.stats dd { font-size: 32px; }
+	.wall { gap: 10px; padding: 8px 0 16px; }
+	.wall div { gap: 10px; }
+	.wall div:nth-child(even) { margin-top: 26px; }
+	.wall img, .wall .more { width: 66px; height: 66px; border-radius: 16px; }
+	.wall .more { font-size: 10px; }
+	.games { gap: 48px; }
+	h2 { font-size: 32px; }
+	.grid { gap: 16px; }
+	.featured-body { padding: 22px 20px 24px; }
+	.featured h4 { font-size: 28px; }
+	.featured .name img { width: 64px; height: 64px; border-radius: 16px; }
+	.playtest { gap: 28px; padding: 28px 20px; border-radius: 22px; }
+	.playtest h2 { font-size: 32px; }
+	.foot { margin-top: 56px; padding-top: 36px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
 	* { transition: none !important; }
 }

@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>And Games</title>
-	<meta name="description" content="And Games is an independent game studio making games for phones and PC: Split It!, ReVive, You Are Always Few and Solo Defending.">
+	<meta name="description" content="And Games is an independent game studio making games for phones and PC: arcade, puzzles, strategy and cozy games.">
 	<meta name="color-scheme" content="light dark">
 	<meta property="og:type" content="website">
 	<meta property="og:title" content="And Games">
@@ -12,201 +12,275 @@
 	<meta property="og:url" content="https://and-games-studio.github.io/">
 	<link rel="icon" href="images/mark.svg" type="image/svg+xml">
 	<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+	<link rel="preload" href="fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="style.css">
 </head>
 <body>
-	<header class="hero">
-		<img class="mark" src="images/mark.svg" alt="" width="72" height="72">
-		<div>
-			<h1>And Games</h1>
-			<p>An independent game studio making games for phones and PC.</p>
-		</div>
+	<header class="top wrap">
+		<a class="brand" href="./"><img src="images/mark.svg" alt="" width="40" height="40">And Games</a>
+		<nav class="nav" aria-label="Main">
+			<a href="#games">Games</a>
+			<a href="#playtest">Playtest</a>
+			<a href="#contact">Contact</a>
+			<a class="pill" href="https://www.youtube.com/@andgamesstudio">YouTube ↗</a>
+		</nav>
 	</header>
 
-	<main>
-		<section aria-labelledby="games">
-			<h2 id="games">Games</h2>
-			<div class="games">
+	<!-- The numbers count the cards below by their data-stage (site.js keeps them right); these are for a browser without JavaScript. -->
+	<section class="hero wrap" aria-labelledby="studio">
+		<div class="hero-text">
+			<p class="eyebrow">Independent game studio</p>
+			<h1 id="studio">Small studio.<br>Lots of games.</h1>
+			<p class="lead">We make games for phones and PC: arcade, puzzles, strategy and cozy ones.</p>
+			<div class="actions">
+				<a class="btn primary" href="#games">Browse the games</a>
+				<a class="btn" href="#playtest">Become a tester</a>
+			</div>
+			<dl class="stats">
+				<div><dt>Out now</dt><dd data-count="out">1</dd></div>
+				<div><dt>In closed test</dt><dd data-count="soon">6</dd></div>
+				<div><dt>In development</dt><dd data-count="dev">3</dd></div>
+			</dl>
+		</div>
+		<!-- Decoration: up to ten games' icons around the studio's mark. -->
+		<div class="wall" aria-hidden="true">
+			<div>
+				<img src="images/splitit.png" alt="" width="108" height="108">
+				<img src="images/capecontrol.png" alt="" width="108" height="108">
+				<img src="images/mapcoloring.png" alt="" width="108" height="108">
+			</div>
+			<div>
+				<img src="images/revive.png" alt="" width="108" height="108">
+				<img src="images/mark.svg" alt="" width="108" height="108">
+				<img src="images/dominosa.png" alt="" width="108" height="108">
+			</div>
+			<div>
+				<img src="images/tuckit.png" alt="" width="108" height="108">
+				<img src="images/spinraiders.png" alt="" width="108" height="108">
+				<img src="images/aicontrol.png" alt="" width="108" height="108">
+			</div>
+			<div>
+				<img src="images/youarealwaysfew.png" alt="" width="108" height="108">
+				<img src="images/solodefending.png" alt="" width="108" height="108">
+				<span class="more">More<br>soon</span>
+			</div>
+		</div>
+	</section>
 
-				<article class="game">
-					<img class="art" src="images/splitit-art.webp" alt="" width="1024" height="500">
-					<div class="body">
-						<div class="head">
-							<img class="icon" src="images/splitit.png" alt="" width="64" height="64">
-							<div class="names">
-								<p class="genre">Arcade</p>
-								<h3><a class="open" href="splitit/">Split It!</a></h3>
-							</div>
-							<span class="go" aria-hidden="true">→</span>
+	<main id="games" class="games wrap">
+		<div class="games-head">
+			<h2>Our games</h2>
+			<!-- Shown by site.js: without JavaScript every game shows. -->
+			<div class="filters" hidden>
+				<div class="chips" role="group" aria-label="Filter by genre">
+					<button class="chip" type="button" data-filter="cat" data-value="all" aria-pressed="true">All<span class="n"></span></button>
+					<button class="chip" type="button" data-filter="cat" data-value="action" aria-pressed="false">Action<span class="n"></span></button>
+					<button class="chip" type="button" data-filter="cat" data-value="strategy" aria-pressed="false">Strategy<span class="n"></span></button>
+					<button class="chip" type="button" data-filter="cat" data-value="puzzle" aria-pressed="false">Puzzle<span class="n"></span></button>
+					<button class="chip" type="button" data-filter="cat" data-value="cozy" aria-pressed="false">Cozy &amp; casual<span class="n"></span></button>
+				</div>
+				<div class="chips platforms-filter" role="group" aria-label="Filter by platform">
+					<button class="chip" type="button" data-filter="plat" data-value="all" aria-pressed="true">Any platform</button>
+					<button class="chip" type="button" data-filter="plat" data-value="android" aria-pressed="false">Android</button>
+					<button class="chip" type="button" data-filter="plat" data-value="ios" aria-pressed="false">iOS</button>
+					<button class="chip" type="button" data-filter="plat" data-value="steam" aria-pressed="false">PC · Steam</button>
+				</div>
+				<p class="sr-only" role="status" data-shown></p>
+			</div>
+		</div>
+
+		<!-- Each game carries data-stage (out, soon, dev), data-cat (action, strategy, puzzle, cozy) and data-plat (android ios steam). -->
+		<section class="shelf" data-section aria-labelledby="out-now">
+			<h3 class="label" id="out-now">Out now</h3>
+
+			<article class="featured" data-stage="out" data-cat="action" data-plat="android ios">
+				<img src="images/splitit-art.webp" alt="" width="1024" height="500">
+				<div class="featured-body">
+					<span class="badge">Out now</span>
+					<div class="name">
+						<img src="images/splitit.png" alt="" width="72" height="72">
+						<div>
+							<p class="genre">Arcade</p>
+							<h4>Split It!</h4>
 						</div>
-						<p class="about">Fire your harpoon and split every bubble, alone or online with up to four friends.</p>
-						<ul class="stores" aria-label="Split It! platforms">
-							<li><a class="store" href="https://play.google.com/store/apps/details?id=games.and.splitit" aria-label="Split It! for Android on Google Play"><small>Android</small><b>Google Play</b></a></li>
-							<li><a class="store" href="https://apps.apple.com/app/id6829660923" aria-label="Split It! for iOS on the App Store"><small>iOS</small><b>App Store</b></a></li>
-						</ul>
 					</div>
-				</article>
+					<p class="about">Fire your harpoon and split every bubble, alone or online with up to four friends.</p>
+					<ul class="stores" aria-label="Split It! platforms">
+						<li><a class="store" href="https://play.google.com/store/apps/details?id=games.and.splitit" aria-label="Split It! for Android on Google Play"><small>Android</small><b>Google Play</b></a></li>
+						<li><a class="store" href="https://apps.apple.com/app/id6829660923" aria-label="Split It! for iOS on the App Store"><small>iOS</small><b>App Store</b></a></li>
+						<li><a class="site-link" href="splitit/">Game site →</a></li>
+					</ul>
+				</div>
+			</article>
+		</section>
 
-				<article class="game">
-					<img class="art" src="images/revive-art.webp" alt="" width="1024" height="500">
-					<div class="body">
-						<div class="head">
+		<section class="shelf" data-section aria-labelledby="coming-soon">
+			<div class="shelf-head">
+				<h3 class="label" id="coming-soon">Coming soon · in closed test on Google Play</h3>
+				<a href="#playtest">Want to play them early? →</a>
+			</div>
+			<div class="grid">
+
+				<a class="card" href="revive/" data-stage="soon" data-cat="cozy" data-plat="android ios">
+					<img class="art" src="images/revive-art.webp" alt="" width="1024" height="500" loading="lazy">
+					<div class="card-body">
+						<div class="card-head">
 							<img class="icon" src="images/revive.png" alt="" width="64" height="64">
-							<div class="names">
-								<p class="genre">Cozy restoration</p>
-								<h3><a class="open" href="revive/">ReVive · A Fresh Start</a></h3>
-							</div>
-							<span class="go" aria-hidden="true">→</span>
+							<div><p class="genre">Cozy restoration</p><h4>ReVive · A Fresh Start</h4></div>
 						</div>
 						<p class="about">Clean, fix and decorate old rooms and bring a grey little town back to colour.</p>
-						<ul class="stores" aria-label="ReVive platforms">
-							<li><span class="store soon"><small>Android</small><b>Coming soon</b></span></li>
-							<li><span class="store soon"><small>iOS</small><b>Coming soon</b></span></li>
-						</ul>
+						<div class="card-foot">
+							<span class="status">Closed test</span>
+							<ul class="platforms" aria-label="Platforms"><li>Android</li><li>iOS</li></ul>
+						</div>
 					</div>
-				</article>
+				</a>
 
-				<article class="game">
-					<img class="art" src="images/youarealwaysfew-art.webp" alt="" width="1024" height="500">
-					<div class="body">
-						<div class="head">
+				<a class="card" href="youarealwaysfew/" data-stage="soon" data-cat="action" data-plat="android ios">
+					<img class="art" src="images/youarealwaysfew-art.webp" alt="" width="1024" height="500" loading="lazy">
+					<div class="card-body">
+						<div class="card-head">
 							<img class="icon" src="images/youarealwaysfew.png" alt="" width="64" height="64">
-							<div class="names">
-								<p class="genre">Bullet heaven</p>
-								<h3><a class="open" href="youarealwaysfew/">You Are Always Few</a></h3>
-							</div>
-							<span class="go" aria-hidden="true">→</span>
+							<div><p class="genre">Bullet heaven</p><h4>You Are Always Few</h4></div>
 						</div>
 						<p class="about">Tano, the last one left, alone against endless hordes.</p>
-						<ul class="stores" aria-label="You Are Always Few platforms">
-							<li><span class="store soon"><small>Android</small><b>Coming soon</b></span></li>
-							<li><span class="store soon"><small>iOS</small><b>Coming soon</b></span></li>
-						</ul>
+						<div class="card-foot">
+							<span class="status">Closed test</span>
+							<ul class="platforms" aria-label="Platforms"><li>Android</li><li>iOS</li></ul>
+						</div>
 					</div>
-				</article>
+				</a>
 
-				<article class="game">
-					<img class="art" src="images/solodefending-art.webp" alt="" width="1024" height="500">
-					<div class="body">
-						<div class="head">
+				<a class="card" href="solodefending/" data-stage="soon" data-cat="strategy" data-plat="android ios steam">
+					<img class="art" src="images/solodefending-art.webp" alt="" width="1024" height="500" loading="lazy">
+					<div class="card-body">
+						<div class="card-head">
 							<img class="icon" src="images/solodefending.png" alt="" width="64" height="64">
-							<div class="names">
-								<p class="genre">Hero tower defense</p>
-								<h3><a class="open" href="solodefending/">Solo Defending</a></h3>
-							</div>
-							<span class="go" aria-hidden="true">→</span>
+							<div><p class="genre">Hero tower defense</p><h4>Solo Defending</h4></div>
 						</div>
 						<p class="about">Build by day, fight by night, and turn the elites who came for you into your Legion.</p>
-						<ul class="stores" aria-label="Solo Defending platforms">
-							<li><span class="store soon"><small>Android</small><b>Coming soon</b></span></li>
-							<li><span class="store soon"><small>iOS</small><b>Coming soon</b></span></li>
-							<li><span class="store soon"><small>Steam</small><b>Coming soon</b></span></li>
-						</ul>
+						<div class="card-foot">
+							<span class="status">Closed test</span>
+							<ul class="platforms" aria-label="Platforms"><li>Android</li><li>iOS</li><li>Steam</li></ul>
+						</div>
 					</div>
-				</article>
+				</a>
 
-				<article class="game">
-					<img class="art" src="images/capecontrol-art.webp" alt="" width="1024" height="500">
-					<div class="body">
-						<div class="head">
+				<a class="card" href="capecontrol/" data-stage="soon" data-cat="strategy" data-plat="android ios">
+					<img class="art" src="images/capecontrol-art.webp" alt="" width="1024" height="500" loading="lazy">
+					<div class="card-body">
+						<div class="card-head">
 							<img class="icon" src="images/capecontrol.png" alt="" width="64" height="64">
-							<div class="names">
-								<p class="genre">Superhero dispatch</p>
-								<h3><a class="open" href="capecontrol/">Cape Control</a></h3>
-							</div>
-							<span class="go" aria-hidden="true">→</span>
+							<div><p class="genre">Superhero dispatch</p><h4>Cape Control</h4></div>
 						</div>
 						<p class="about">Run the night shift of a hero agency: send the right team to every call and talk them through it on the radio.</p>
-						<ul class="stores" aria-label="Cape Control platforms">
-							<li><span class="store soon"><small>Android</small><b>Coming soon</b></span></li>
-							<li><span class="store soon"><small>iOS</small><b>Coming soon</b></span></li>
-						</ul>
+						<div class="card-foot">
+							<span class="status">Closed test</span>
+							<ul class="platforms" aria-label="Platforms"><li>Android</li><li>iOS</li></ul>
+						</div>
 					</div>
-				</article>
+				</a>
 
-				<article class="game">
-					<img class="art" src="images/tuckit-art.webp" alt="" width="1024" height="500">
-					<div class="body">
-						<div class="head">
+				<a class="card" href="tuckit/" data-stage="soon" data-cat="puzzle" data-plat="android ios">
+					<img class="art" src="images/tuckit-art.webp" alt="" width="1024" height="500" loading="lazy">
+					<div class="card-body">
+						<div class="card-head">
 							<img class="icon" src="images/tuckit.png" alt="" width="64" height="64">
-							<div class="names">
-								<p class="genre">Block puzzle</p>
-								<h3><a class="open" href="tuckit/">Tuckit</a></h3>
-							</div>
-							<span class="go" aria-hidden="true">→</span>
+							<div><p class="genre">Block puzzle</p><h4>Tuckit</h4></div>
 						</div>
 						<p class="about">Drag colorful blocks into boards of every shape, turn them, and fill every cell. Calm, clean and satisfying.</p>
-						<ul class="stores" aria-label="Tuckit platforms">
-							<li><span class="store soon"><small>Android</small><b>Coming soon</b></span></li>
-							<li><span class="store soon"><small>iOS</small><b>Coming soon</b></span></li>
-						</ul>
-					</div>
-				</article>
-
-				<article class="game">
-					<img class="art" src="images/mapcoloring-art.webp" alt="" width="1024" height="500">
-					<div class="body">
-						<div class="head">
-							<img class="icon" src="images/mapcoloring.png" alt="" width="64" height="64">
-							<div class="names">
-								<p class="genre">Logic puzzle</p>
-								<h3><a class="open" href="mapcoloring/">Map Coloring</a></h3>
-							</div>
-							<span class="go" aria-hidden="true">→</span>
+						<div class="card-foot">
+							<span class="status">Closed test</span>
+							<ul class="platforms" aria-label="Platforms"><li>Android</li><li>iOS</li></ul>
 						</div>
-						<p class="about">Colour stained-glass windows with four colours, so that no two neighbours match. Calm, with no timer.</p>
-						<ul class="stores" aria-label="Map Coloring platforms">
-							<li><span class="store soon"><small>Android</small><b>Coming soon</b></span></li>
-						</ul>
 					</div>
-				</article>
+				</a>
 
-				<article class="game">
-					<img class="art" src="images/aicontrol-art.webp" alt="" width="1024" height="500">
-					<div class="body">
-						<div class="head">
-							<img class="icon" src="images/aicontrol.png" alt="" width="64" height="64">
-							<div class="names">
-								<p class="genre">Action adventure</p>
-								<h3><a class="open" href="aicontrol/">AI Control</a></h3>
-							</div>
-							<span class="go" aria-hidden="true">→</span>
+				<a class="card" href="spinraiders/" data-stage="soon" data-cat="cozy" data-plat="android ios">
+					<img class="art" src="images/spinraiders-art.webp" alt="" width="1024" height="500" loading="lazy">
+					<div class="card-body">
+						<div class="card-head">
+							<img class="icon" src="images/spinraiders.png" alt="" width="64" height="64">
+							<div><p class="genre">Spin and build</p><h4>Spin Raiders</h4></div>
 						</div>
-						<p class="about">With an AI of your own, free the creatures from the network that took over and fight beside them in real time.</p>
-						<ul class="stores" aria-label="AI Control platforms">
-							<li><span class="store soon"><small>Steam</small><b>Coming soon</b></span></li>
-						</ul>
-					</div>
-				</article>
-
-				<article class="game">
-					<img class="art" src="images/dominosa-art.webp" alt="" width="1024" height="500">
-					<div class="body">
-						<div class="head">
-							<img class="icon" src="images/dominosa.png" alt="" width="64" height="64">
-							<div class="names">
-								<p class="genre">Logic puzzle</p>
-								<h3><a class="open" href="dominosa/">Dominosa</a></h3>
-							</div>
-							<span class="go" aria-hidden="true">→</span>
+						<p class="about">Spin the slot for coins, build your village through five places, and raid other players.</p>
+						<div class="card-foot">
+							<span class="status">Closed test</span>
+							<ul class="platforms" aria-label="Platforms"><li>Android</li><li>iOS</li></ul>
 						</div>
-						<p class="about">Split a grid of numbers into dominoes so that every pair appears exactly once. Calm, and solved by reasoning alone.</p>
-						<ul class="stores" aria-label="Dominosa platforms">
-							<li><span class="store soon"><small>Android</small><b>Coming soon</b></span></li>
-						</ul>
 					</div>
-				</article>
+				</a>
 
 			</div>
 		</section>
 
-		<section class="contact" aria-labelledby="contact">
-			<h2 id="contact">Contact</h2>
-			<p><a class="mail" href="mailto:ebano.andrea.games@gmail.com">ebano.andrea.games@gmail.com</a></p>
-			<p class="note">Each game's privacy policy and support page are on its own site.</p>
+		<section class="shelf" data-section aria-labelledby="in-development">
+			<h3 class="label" id="in-development">In development</h3>
+			<div class="grid rows">
+
+				<a class="card row" href="mapcoloring/" data-stage="dev" data-cat="puzzle" data-plat="android">
+					<img src="images/mapcoloring.png" alt="" width="76" height="76" loading="lazy">
+					<div><p class="genre">Logic puzzle · Android</p><h4>Map Coloring</h4><p class="about">Colour stained-glass windows with four colours, so that no two neighbours match.</p></div>
+				</a>
+
+				<a class="card row" href="aicontrol/" data-stage="dev" data-cat="action" data-plat="steam">
+					<img src="images/aicontrol.png" alt="" width="76" height="76" loading="lazy">
+					<div><p class="genre">Action adventure · Steam</p><h4>AI Control</h4><p class="about">With an AI of your own, free the creatures from the network that took over.</p></div>
+				</a>
+
+				<a class="card row" href="dominosa/" data-stage="dev" data-cat="puzzle" data-plat="android">
+					<img src="images/dominosa.png" alt="" width="76" height="76" loading="lazy">
+					<div><p class="genre">Logic puzzle · Android</p><h4>Dominosa</h4><p class="about">Split a grid of numbers into dominoes so that every pair appears exactly once.</p></div>
+				</a>
+
+			</div>
+		</section>
+
+		<p class="empty" hidden>No game here yet. Try another filter.</p>
+
+		<!-- The games in closed test, by icon: a game leaves this list when it comes out. -->
+		<section id="playtest" class="playtest" aria-labelledby="playtest-title">
+			<div class="playtest-text">
+				<p class="eyebrow">Playtest</p>
+				<h2 id="playtest-title">Play our games before anyone else.</h2>
+				<p class="lead">Every game goes through a closed test on Google Play before it launches. Testers get each new build first, and what they tell us goes into the game. Write to us and we'll add you to the testers' group.</p>
+				<div class="actions">
+					<a class="btn primary" href="mailto:ebano.andrea.games@gmail.com?subject=I%27d%20like%20to%20test%20your%20games">Become a tester</a>
+					<span class="need">You need an Android phone and a Google account.</span>
+				</div>
+			</div>
+			<div class="testing">
+				<p>Testing now</p>
+				<ul>
+					<li><img src="images/revive.png" alt="" width="72" height="72" loading="lazy">ReVive</li>
+					<li><img src="images/youarealwaysfew.png" alt="" width="72" height="72" loading="lazy">You Are Always Few</li>
+					<li><img src="images/solodefending.png" alt="" width="72" height="72" loading="lazy">Solo Defending</li>
+					<li><img src="images/capecontrol.png" alt="" width="72" height="72" loading="lazy">Cape Control</li>
+					<li><img src="images/tuckit.png" alt="" width="72" height="72" loading="lazy">Tuckit</li>
+					<li><img src="images/spinraiders.png" alt="" width="72" height="72" loading="lazy">Spin Raiders</li>
+				</ul>
+			</div>
 		</section>
 	</main>
 
-	<footer>© 2026 And Games</footer>
+	<footer id="contact" class="foot wrap">
+		<section class="who" aria-label="About">
+			<b>And Games</b>
+			<p>An independent game studio making games for phones and PC.</p>
+		</section>
+		<section class="contact" aria-labelledby="contact-title">
+			<h2 class="label" id="contact-title">Contact</h2>
+			<a class="mail" href="mailto:ebano.andrea.games@gmail.com">ebano.andrea.games@gmail.com</a>
+			<p class="note">Each game's privacy policy and support page are on its own site.</p>
+		</section>
+		<section class="follow" aria-labelledby="follow-title">
+			<h2 class="label" id="follow-title">Follow</h2>
+			<a href="https://www.youtube.com/@andgamesstudio">YouTube ↗</a>
+			<a href="https://www.tiktok.com/@andgamesstudio">TikTok ↗</a>
+		</section>
+		<p class="copy">© 2026 And Games</p>
+	</footer>
+
+	<script src="site.js"></script>
 </body>
 </html>
